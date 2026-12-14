@@ -4,6 +4,7 @@ This project utilizes an STM32 Nucleo F446RE development board to vary LED outpu
 ![Breadboard Prototype](Media/Circuit.jpeg)
 
 **Demo Video:** [Watch the Photoresistor Nightlight Demo](Media/Photoresistor_Demo.MOV)
+https://github.com/user-attachments/assets/805b6508-3cda-4494-a3d7-0e7934c6b71a
 
 ## System Overview
 ![System Architecture Diagram](Media/system_Diagram.jpg)
@@ -65,6 +66,11 @@ To avoid blocking calls, `ADC1` operates in interrupt mode triggered by `TIM2_TR
 Reviewing the datasheet shows a `DAC_OUT` minimum of 0.2 V and a maximum of $V_{DDA} - 0.2\text{ V}$. Thus, the DAC is not suitable for testing within 0.2 V of either rail, so all self-test values stay inside the safe operating range. When `TESTING` is enabled (`1`), the ADC callback increments `dac_val` by 10 on each conversion to sweep the DAC output upward, simulating the photoresistor being exposed to a progressively darker environment, and loops `dac_val` back to `ADC_MIN` once it reaches `ADC_MAX`.
 
 **DAC Self-Test Video:** [Watch the DAC Testing Demo](Media/DAC_Testing.MOV)
+https://github.com/user-attachments/assets/0d9fd029-b053-4f7b-983f-8cb23e08d241
+
+https://github.com/user-attachments/assets/ce0661de-96ee-4c2b-bc3b-6377593d38f6
+
+
 
 ## ADC Callback
 `HAL_ADC_ConvCpltCallback` reads the 12-bit conversion result from `ADC1_DR` and maps it directly to the three LED stages. Rather than inverting the photoresistor's power-law curve in software, the firmware splits the raw ADC range (`[ADC_MIN, ADC_MAX]`) into three equal linear thirds (`STAGE_SPAN`), one for each LED:
